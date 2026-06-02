@@ -180,7 +180,7 @@ img{max-width:100%;}
 .mini-ch{height:40px;position:relative;margin-top:.45rem;}
 .prod-main{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:15px;padding:1.1rem;}
 .pm-header{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.25);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.7rem;display:flex;align-items:center;gap:.4rem;}
-.pm-dot{width:5px;height:5px;border-radius:50%;background:var(--bv);animation:blink 2s infinite;}
+.pm-dot{width:5px;height:5px;border-radius:50%;background:var(--bv);}
 .bed-rows{display:flex;flex-direction:column;gap:.4rem;}
 .bed-row{display:flex;align-items:center;gap:.5rem;}
 .brow-lbl{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.3);min-width:90px;text-align:right;flex-shrink:0;}
@@ -507,9 +507,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
 
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="ticker ticker-wrap" style="position:absolute;top:0;left:0;right:0;border-top:none;border-bottom:1px solid rgba(0,153,221,.15);">
-    <div class="ticker-inner" id="ticker-inner"></div>
-  </div>
   <div class="wrap hero-inner">
     <div class="hero-grid">
       <div>
@@ -1053,11 +1050,6 @@ function closeMenu(){
   document.getElementById('mobile-menu').classList.remove('open');
 }
 
-// TICKER
-var ticks=['+30% leitos disponíveis no HUAP','−6h tempo de espera por leito','98% precisão na detecção de status','1 dia para instalação sem obras','5,6 giro de leitos por mês','82% taxa de ocupação monitorada','38min tempo médio de limpeza'];
-var ti=document.getElementById('ticker-inner');
-var full=[...ticks,...ticks].map(function(t){return '<div class="ti">· <strong>'+t.split(' ')[0]+'</strong> '+t.split(' ').slice(1).join(' ')+'</div>';}).join('');
-ti.innerHTML=full;
 
 // CHARTS: espera o Chart.js carregar antes de renderizar
 function initCharts(){
