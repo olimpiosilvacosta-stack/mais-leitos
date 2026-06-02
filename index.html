@@ -445,6 +445,25 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
 .back-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:var(--b);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 20px rgba(0,136,204,.35);opacity:0;visibility:hidden;transform:translateY(10px);transition:all .25s;z-index:150;}
 .back-top.show{opacity:1;visibility:visible;transform:translateY(0);}
 .back-top:hover{background:var(--b4);transform:translateY(-2px);}
+
+/* ===== CORREÇÕES MOBILE (cascata final — vencem as regras de desktop acima) ===== */
+@media(max-width:768px){
+  html,body{overflow-x:hidden;max-width:100%;}
+  .sensor-grid{grid-template-columns:1fr !important;gap:2rem;}
+  .faq-layout{grid-template-columns:1fr !important;gap:1.5rem;}
+  .faq-intro{position:static !important;top:auto;}
+  .sensor-card,.faq-list,.faq-intro{max-width:100%;}
+  .wrap{padding:0 1.25rem;}
+  .h2{font-size:clamp(26px,7vw,40px);}
+  .sec{padding:3.25rem 0;}
+  .back-top{bottom:16px;right:16px;}
+}
+@media(max-width:480px){
+  .modules{grid-template-columns:repeat(2,1fr) !important;gap:.5rem;}
+  .sc-spec-grid{grid-template-columns:1fr 1fr;}
+  .hero-h1{font-size:clamp(26px,8.5vw,34px);}
+  .lead,.hero-desc{font-size:14px;}
+}
 </style>
 </head>
 <body>
