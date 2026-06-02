@@ -464,6 +464,26 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
   .hero-h1{font-size:clamp(26px,8.5vw,34px);}
   .lead,.hero-desc{font-size:14px;}
 }
+/* ===== AJUSTES DE DIAGRAMAÇÃO MOBILE (compactar espaços vazios) ===== */
+@media(max-width:560px){
+  /* hero stats centralizados e espaçados por igual */
+  .hero-proof{justify-content:space-between;gap:1rem;}
+  /* card de números do problema — menos ar */
+  .prob-numbers{margin-top:1rem !important;padding:1.1rem 1.25rem !important;gap:.3rem !important;}
+  .pn-item{padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.07);}
+  .pn-item:last-child{border-bottom:none;}
+  .pn-val{font-size:25px !important;line-height:1.1;}
+  .pn-lbl{font-size:11.5px;line-height:1.4;margin-top:.15rem;}
+  /* pilares "Como funciona" — vira linha horizontal (ícone à esquerda, texto à direita) */
+  .pillars{gap:.55rem !important;}
+  .pillar{display:grid !important;grid-template-columns:auto 1fr;grid-template-areas:"icon head" "icon desc";column-gap:1rem;row-gap:.2rem;align-items:center;padding:1.05rem 1.15rem !important;}
+  .pillar .p-icon{grid-area:icon;margin:0 !important;align-self:center;}
+  .pillar .p-name{grid-area:head;margin:0 !important;align-self:end;}
+  .pillar .p-desc{grid-area:desc;align-self:start;}
+  .pillar .p-num{position:absolute;top:.7rem;right:.95rem;margin:0 !important;}
+  /* impacto: cartões com leitura mais clara */
+  .prob-col{padding:1.35rem 1.25rem;}
+}
 </style>
 </head>
 <body>
@@ -519,8 +539,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
         <div class="hero-proof">
           <div class="hp-item"><div class="hp-val">+30%</div><div class="hp-lbl">leitos disponíveis</div></div>
           <div class="hp-item"><div class="hp-val">−6h</div><div class="hp-lbl">tempo de espera</div></div>
-          <div class="hp-item"><div class="hp-val">1 dia</div><div class="hp-lbl">instalação</div></div>
-          <div class="hp-item"><div class="hp-val">98%</div><div class="hp-lbl">precisão sensor</div></div>
+          <div class="hp-item"><div class="hp-val">R$0</div><div class="hp-lbl">em obras</div></div>
         </div>
       </div>
       <div class="hero-mock">
@@ -606,6 +625,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
       <div class="pillar"><div class="p-acc" style="background:var(--a)"></div><div class="p-num">03</div><div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M12 3v18"/><path d="M5 7l-2 5h6l-2-5"/><path d="M19 7l-2 5h6l-2-5"/><path d="M5 7h14"/><circle cx="12" cy="4" r="1"/></svg></div><div class="p-name">Regular</div><div class="p-desc">Suporte à regulação assistencial. SLA e fila monitorados por área continuamente.</div></div>
       <div class="pillar"><div class="p-acc" style="background:#7C3AED"></div><div class="p-num">04</div><div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/><path d="M9 21h6"/><path d="M10 17v4"/><path d="M14 17v4"/></svg></div><div class="p-name">Decidir</div><div class="p-desc">Dashboards executivos consolidam todos os indicadores em uma visão gerencial única.</div></div>
     </div>
+    <p class="lead center" style="margin-top:2.75rem;margin-bottom:1.5rem;">Uma única plataforma integrando todas as áreas críticas do hospital — do leito ao centro cirúrgico:</p>
     <div class="modules">
       <div class="mod"><div class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M3 7v11"/><path d="M3 13h18v5"/><path d="M21 18v-5a2 2 0 00-2-2H9v2"/><circle cx="6" cy="10" r="1.5"/></svg></div><div class="mod-lbl">Leitos</div></div>
       <div class="mod"><div class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M20.8 7.6a4.5 4.5 0 00-7.8-3 4.5 4.5 0 00-7.8 3c0 4 5 7.5 7.8 9.4 2.8-1.9 7.8-5.4 7.8-9.4z"/></svg></div><div class="mod-lbl">CTI / UTI</div></div>
@@ -715,8 +735,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
           <div class="sc-mod-desc">O paciente deposita a pulseira ao sair. O sistema libera o leito e aciona a limpeza na mesma hora.</div>
         </div>
         <div class="sc-spec-grid">
-          <div class="sc-spec"><div class="sc-spec-val">98%</div><div class="sc-spec-lbl">precisão de detecção</div></div>
-          <div class="sc-spec"><div class="sc-spec-val">INPI</div><div class="sc-spec-lbl">patente depositada · 2026</div></div>
+          <div class="sc-spec"><div class="sc-spec-val" style="font-size:15px;font-family:var(--ff);font-weight:600;">Comodato</div><div class="sc-spec-lbl">hardware incluso no plano</div></div>
+          <div class="sc-spec"><div class="sc-spec-val" style="font-size:15px;font-family:var(--ff);font-weight:600;">Sem obras</div><div class="sc-spec-lbl">instalação não invasiva</div></div>
         </div>
       </div>
     </div>
@@ -782,7 +802,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
       <div class="cc-head">
         <div>
           <div class="cc-title">Impacto operacional antes e depois do Mais Leitos</div>
-          <div style="font-size:11px;color:var(--ink3);margin-top:.2rem;">Comparativo dos principais indicadores no HUAP/UFF em 90 dias</div>
+          <div style="font-size:11px;color:var(--ink3);margin-top:.2rem;">Comparativo dos principais indicadores no HUAP/UFF</div>
         </div>
         <div class="ic-legend">
           <div class="ccl"><div class="ccl-sq" style="background:#C5CAD8;height:10px;width:10px;border-radius:2px"></div>Antes</div>
@@ -802,24 +822,24 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
         <div class="eyebrow">Caso real · Niterói, RJ</div>
         <h2 class="h2">Hospital Universitário<br>Antônio Pedro,<br><em>UFF.</em></h2>
         <div class="caso-quote-block">
-          <div class="cqb-text">Redução de 30% no tempo entre alta e nova internação, documentada em 90 dias de operação no HUAP/UFF, hospital universitário federal público em Niterói.</div>
+          <div class="cqb-text">Redução de cerca de 30% no tempo entre alta e nova internação, observada em operação real no HUAP/UFF, hospital universitário federal público em Niterói.</div>
         </div>
         <div class="timeline-compact">
-          <div class="tc-label">Linha do tempo · 90 dias</div>
-          <div class="tc-item"><span class="tc-num">01</span>Mapeamento de 70 leitos em 5 alas</div>
-          <div class="tc-item"><span class="tc-num">02</span>Instalação em 1 dia sem obras ou interrupção</div>
+          <div class="tc-label">Como foi a implantação</div>
+          <div class="tc-item"><span class="tc-num">01</span>Mapeamento dos leitos das alas prioritárias</div>
+          <div class="tc-item"><span class="tc-num">02</span>Instalação sem obras nem interrupção da operação</div>
           <div class="tc-item"><span class="tc-num">03</span>Alertas automáticos configurados por ala</div>
-          <div class="tc-item"><span class="tc-num">04</span>+30% de leitos disponíveis documentados</div>
-          <div class="tc-item"><span class="tc-num">05</span>Patente depositada no INPI · 2026</div>
+          <div class="tc-item"><span class="tc-num">04</span>Redução de ~30% no tempo entre alta e internação</div>
+          <div class="tc-item"><span class="tc-num">05</span>Patente depositada no INPI</div>
         </div>
       </div>
       <div class="caso-right">
         <div class="cr-inner">
-          <div class="cr-label">Resultados documentados · 90 dias</div>
+          <div class="cr-label">Resultados observados</div>
           <div class="cr-metrics">
-            <div class="crm"><div class="crm-val" style="color:#0099DD">+30%</div><div class="crm-lbl">leitos disponíveis em tempo real</div></div>
-            <div class="crm"><div class="crm-val">1 dia</div><div class="crm-lbl">instalação sem obras</div></div>
-            <div class="crm"><div class="crm-val" style="color:#0099DD">98%</div><div class="crm-lbl">precisão de detecção</div></div>
+            <div class="crm"><div class="crm-val" style="color:#0099DD">~30%</div><div class="crm-lbl">no tempo entre alta e internação</div></div>
+            <div class="crm"><div class="crm-val" style="font-size:17px;">Sem obras</div><div class="crm-lbl">instalação não invasiva</div></div>
+            <div class="crm"><div class="crm-val" style="font-size:17px;">Comodato</div><div class="crm-lbl">hardware incluso no plano</div></div>
             <div class="crm"><div class="crm-val" style="color:#F5A623">R$0</div><div class="crm-lbl">custo de obras ou infraestrutura</div></div>
           </div>
           <div class="before-after">
@@ -831,7 +851,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
           </div>
           <div style="margin-top:.65rem;padding:.85rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:10px;text-align:center;">
             <div style="font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.28);margin-bottom:.2rem;">INPI</div>
-            <div style="font-size:12px;font-weight:500;color:#fff;">Patente depositada · 2026</div>
+            <div style="font-size:12px;font-weight:500;color:#fff;">Patente depositada</div>
           </div>
         </div>
       </div>
