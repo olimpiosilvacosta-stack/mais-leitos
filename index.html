@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mais Leitos | Gestão Inteligente de Leitos Hospitalares</title>
+<meta name="description" content="Plataforma digital de gestão de leitos hospitalares com sensores IoT e dados em tempo real. Mais capacidade assistencial sem expansão física. Implantação documentada no HUAP/UFF.">
+<meta name="theme-color" content="#07090E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='16' fill='%2307090E'/><g transform='translate(0,0)' stroke-width='4' fill='none'><path d='M30 6 L30 14 L24 14 L24 24 L36 24 L36 14 L42 14 L42 6 L36 6 L36 0 L30 0 Z' stroke='%230099DD'/><path d='M6 30 L14 30 L14 24 L24 24 L24 36 L14 36 L14 42 L6 42 L6 36 L0 36 L0 30 L6 30 Z' stroke='%230099DD'/><path d='M74 30 L66 30 L66 24 L56 24 L56 36 L66 36 L66 42 L74 42 L74 36 L80 36 L80 30 L74 30 Z' stroke='%2300CCEE'/><path d='M30 74 L30 66 L24 66 L24 56 L36 56 L36 66 L42 66 L42 74 L36 74 L36 80 L30 80 Z' stroke='%2300CCEE'/><path d='M24 24 L56 24 L56 56 L24 56 Z' stroke='%230099DD'/><path d='M24 40 L56 40 L56 56 L24 56 Z' stroke='%2300CCEE'/></g></svg>">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mais Leitos | Gestão Inteligente de Leitos Hospitalares">
+<meta property="og:description" content="Gestão de leitos em tempo real com IoT. +30% de leitos disponíveis e 6h a menos de espera, sem obras. Veja o caso HUAP/UFF.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Mais Leitos">
+<!-- Quando o site tiver domínio, adicione: <meta property="og:url" content="https://seudominio.com.br"> e <meta property="og:image" content="https://seudominio.com.br/preview.png"> (imagem 1200x630px) -->
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mais Leitos | Gestão Inteligente de Leitos Hospitalares">
+<meta name="twitter:description" content="Gestão de leitos em tempo real com IoT. +30% de leitos disponíveis e 6h a menos de espera, sem obras.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{
+  --ink:#0B0D12;--ink2:#353D4F;--ink3:#677085;--ink4:#AEB5C4;
+  --bg:#F3F0E8;--bg2:#FAFAF7;--bg3:#EEEBE3;--bg4:#E5E2DA;
+  --dark:#07090E;--dark2:#0C1018;--dark3:#111520;
+  --b:#0088CC;--b2:rgba(0,136,204,.1);--b3:rgba(0,136,204,.22);--b-lt:#D0EEFF;
+  --bv:#0099DD;--b4:#006BAA;
+  --cy:#00CCEE;--cy2:rgba(0,204,238,.1);
+  --a:#C97B10;--a2:rgba(201,123,16,.1);--a3:rgba(201,123,16,.2);
+  --r:#C0392B;--r2:rgba(192,57,43,.1);--r3:rgba(192,57,43,.2);
+  --bd:rgba(0,0,0,.07);--bd2:rgba(0,0,0,.13);
+  --ff:'Geist',system-ui,sans-serif;
+  --fs:'Instrument Serif',Georgia,serif;
+  --fm:'Geist Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;background:var(--bg2);}
+body{font-family:var(--ff);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+img{max-width:100%;}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;transition:all .3s;}
+.nav.solid{background:rgba(250,250,247,.95);backdrop-filter:blur(18px);border-bottom:1px solid var(--bd);box-shadow:0 1px 20px rgba(0,0,0,.06);}
+.nav-inner{max-width:1160px;margin:0 auto;padding:0 1.5rem;height:58px;display:flex;align-items:center;gap:1.25rem;}
+.nav-logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;flex-shrink:0;}
+.nav-mark{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.nav-mark svg{width:30px;height:30px;}
+.nav-wordmark{display:flex;flex-direction:column;line-height:1;}
+.nw-main{color:#fff;font-weight:700;font-family:var(--fm);font-size:14px;letter-spacing:.06em;}
+.nw-sub{color:var(--cy);font-family:var(--fm);font-size:7px;letter-spacing:.08em;opacity:.8;}
+.nav.solid .nw-main{color:var(--ink);}
+.nav.solid .nw-sub{color:var(--b);opacity:.7;}
+.nav-links{display:flex;gap:1.75rem;list-style:none;margin-left:1rem;}
+.nav-links a{font-size:13px;font-weight:500;color:rgba(255,255,255,.6);text-decoration:none;transition:color .15s;}
+.nav.solid .nav-links a{color:var(--ink2);}
+.nav-links a:hover{color:var(--cy);}
+.nav.solid .nav-links a:hover{color:var(--b);}
+.nav-spacer{flex:1;}
+.nav-cta{font-size:13px;font-weight:600;color:#fff;background:var(--b);padding:.5rem 1.25rem;border-radius:100px;text-decoration:none;transition:all .2s;white-space:nowrap;border:none;cursor:pointer;font-family:var(--ff);}
+.nav-cta:hover{background:var(--b4);}
+
+/* HAMBURGER */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:transparent;border:none;margin-left:auto;}
+.hamburger span{display:block;width:22px;height:2px;background:rgba(255,255,255,.7);border-radius:2px;transition:all .25s;}
+.nav.solid .hamburger span{background:var(--ink2);}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:58px;left:0;right:0;background:rgba(250,250,247,.98);backdrop-filter:blur(18px);border-bottom:1px solid var(--bd);padding:1rem 1.5rem;flex-direction:column;gap:.25rem;z-index:199;}
+.mobile-menu.open{display:flex;}
+.mm-link{font-size:15px;font-weight:500;color:var(--ink2);text-decoration:none;padding:.6rem 0;border-bottom:1px solid var(--bd);transition:color .15s;}
+.mm-link:last-child{border-bottom:none;}
+.mm-link:hover{color:var(--b);}
+.mm-cta{margin-top:.5rem;display:block;text-align:center;padding:.75rem;border-radius:100px;background:var(--b);color:#fff;font-weight:600;text-decoration:none;}
+
+/* ── SHARED ── */
+.wrap{max-width:1160px;margin:0 auto;padding:0 2rem;}
+.sec{padding:5.5rem 0;}
+.eyebrow{font-family:var(--fm);font-size:10px;color:var(--b);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.85rem;display:flex;align-items:center;gap:.5rem;}
+.eyebrow::before{content:'';display:block;width:18px;height:1.5px;background:var(--b);}
+.eyebrow.center{justify-content:center;}
+.eyebrow.center::before,.eyebrow.light::before{display:none;}
+.eyebrow.light{color:rgba(0,204,238,.7);}.eyebrow.light::before{display:none;}
+.h2{font-family:var(--fs);font-size:clamp(28px,3.5vw,48px);line-height:1.07;letter-spacing:-.03em;color:var(--ink);margin-bottom:1rem;}
+.h2 em{font-style:italic;color:var(--b);}
+.h2.white{color:#fff;}
+.h2.center{text-align:center;}
+.lead{font-size:16px;color:var(--ink2);line-height:1.75;font-weight:300;max-width:520px;}
+.lead.center{text-align:center;margin:0 auto;}
+.lead.light{color:rgba(255,255,255,.5);}
+.btn-p{display:inline-flex;align-items:center;gap:.4rem;font-size:14px;font-weight:600;color:#fff;background:var(--b);padding:.8rem 1.85rem;border-radius:100px;text-decoration:none;border:none;cursor:pointer;transition:all .2s;font-family:var(--ff);}
+.btn-p:hover{background:var(--b4);transform:translateY(-1px);box-shadow:0 10px 28px rgba(0,136,204,.28);}
+.btn-o{display:inline-flex;align-items:center;gap:.4rem;font-size:14px;font-weight:500;color:rgba(255,255,255,.55);padding:.8rem 1.85rem;border-radius:100px;text-decoration:none;border:1.5px solid rgba(255,255,255,.2);cursor:pointer;transition:all .2s;font-family:var(--ff);}
+.btn-o:hover{border-color:var(--cy);color:var(--cy);}
+
+/* ── HERO ── */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:6rem 0 4rem;background:var(--dark);position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:70px 70px;pointer-events:none;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 60%,rgba(0,153,221,.09),transparent);pointer-events:none;}
+.hero-inner{position:relative;z-index:1;}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--fm);font-size:9px;color:var(--bv);letter-spacing:.1em;text-transform:uppercase;background:rgba(0,153,221,.1);border:1px solid rgba(0,153,221,.25);padding:.3rem .85rem;border-radius:100px;margin-bottom:1.1rem;}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:var(--bv);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-h1{font-family:var(--fs);font-size:clamp(36px,5.5vw,66px);line-height:1.03;letter-spacing:-.04em;color:#fff;margin-bottom:1.1rem;}
+.hero-h1 em{font-style:italic;color:var(--cy);}
+.hero-desc{font-size:15px;color:rgba(255,255,255,.42);line-height:1.75;font-weight:300;margin-bottom:2rem;max-width:460px;}
+.hero-ctas{display:flex;gap:.75rem;align-items:center;margin-bottom:2.5rem;flex-wrap:wrap;}
+.hero-proof{display:flex;gap:2rem;flex-wrap:wrap;}
+.hp-item{}.hp-val{font-family:var(--fm);font-size:22px;font-weight:500;color:#fff;line-height:1;}
+.hp-lbl{font-size:10px;color:rgba(255,255,255,.3);margin-top:.15rem;font-family:var(--fm);}
+/* hero mock */
+.hero-mock{background:var(--dark2);border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5);}
+.mock-bar{background:rgba(255,255,255,.04);padding:.65rem 1rem;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:.4rem;}
+.mb-dot{width:10px;height:10px;border-radius:50%;}
+.mb-title{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.22);margin-left:auto;letter-spacing:.06em;}
+.mock-body{padding:.9rem;}
+.mock-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;margin-bottom:.75rem;}
+.mk{background:rgba(255,255,255,.04);border-radius:8px;padding:.5rem .6rem;border:1px solid rgba(255,255,255,.05);}
+.mk-v{font-family:var(--fm);font-size:16px;font-weight:500;line-height:1;}
+.mk-l{font-size:8px;color:rgba(255,255,255,.28);font-family:var(--fm);margin-top:1px;}
+.mock-alerts{display:flex;flex-direction:column;gap:.28rem;margin-bottom:.75rem;}
+.ma{display:flex;align-items:center;gap:.45rem;padding:.38rem .55rem;border-radius:7px;font-size:10px;}
+.ma-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.ma-txt{color:rgba(255,255,255,.5);flex:1;line-height:1.35;}
+.ma-time{font-family:var(--fm);font-size:8px;color:rgba(255,255,255,.22);}
+.mock-ch{height:65px;position:relative;}
+
+/* TICKER */
+.ticker{background:rgba(0,153,221,.07);border-top:1px solid rgba(0,153,221,.15);border-bottom:1px solid rgba(0,153,221,.15);padding:.6rem 0;overflow:hidden;position:relative;z-index:1;}
+.ticker-inner{display:flex;gap:3rem;animation:tick 32s linear infinite;white-space:nowrap;}.ticker-wrap:hover .ticker-inner{animation-play-state:paused;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ti{display:flex;align-items:center;gap:.45rem;font-family:var(--fm);font-size:11px;color:rgba(0,170,221,.65);flex-shrink:0;letter-spacing:.03em;}
+.ti strong{color:var(--bv);}
+
+/* ── PROBLEMA ── */
+.prob-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem;padding:2rem;background:var(--dark);border-radius:18px;}
+.pn-item{text-align:center;}
+.pn-val{font-family:var(--fs);font-size:38px;color:#fff;letter-spacing:-.03em;font-style:italic;}
+.pn-lbl{font-size:12px;color:rgba(255,255,255,.38);margin-top:.25rem;line-height:1.5;}
+.prob-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:18px;overflow:hidden;margin-top:1px;}
+.prob-col{background:var(--bg2);padding:1.75rem;}
+.pc-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:1rem;border:1px solid var(--bd2);}
+.pc-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:.6rem;letter-spacing:-.02em;}
+.pc-items{display:flex;flex-direction:column;gap:.35rem;}
+.pc-item{font-size:12px;color:var(--ink2);display:flex;align-items:flex-start;gap:.4rem;line-height:1.5;}
+.pc-item::before{content:'·';color:var(--b);flex-shrink:0;font-weight:700;}
+
+/* ── COMO FUNCIONA ── */
+.como-sec{background:var(--bg);}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin-top:2.5rem;}
+.pillar{background:var(--bg2);border:1px solid var(--bd);border-radius:16px;padding:1.4rem;position:relative;overflow:hidden;transition:all .2s;}
+.pillar:hover{border-color:var(--b3);box-shadow:0 12px 40px rgba(0,0,0,.08);transform:translateY(-2px);}
+.p-acc{position:absolute;top:0;left:0;right:0;height:2.5px;}
+.p-num{font-family:var(--fm);font-size:9px;color:var(--ink4);letter-spacing:.06em;margin-bottom:.75rem;}
+.p-icon{font-size:26px;margin-bottom:.85rem;color:var(--b);width:26px;height:26px;}
+.p-name{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.02em;margin-bottom:.4rem;}
+.p-desc{font-size:12px;color:var(--ink2);line-height:1.65;font-weight:300;}
+.modules{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem;margin-top:1.5rem;}
+.mod{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:.7rem .6rem;text-align:center;cursor:default;transition:all .15s;}
+.mod:hover{border-color:var(--b3);background:var(--b2);}
+.mod-icon{font-size:20px;margin-bottom:.4rem;color:var(--b);display:flex;align-items:center;justify-content:center;}
+.mod-lbl{font-size:9px;color:var(--ink3);line-height:1.3;font-family:var(--fm);}
+
+/* ── PRODUTO / MAPA DE LEITOS ── */
+.prod-sec{background:var(--dark);padding:5.5rem 0;}
+.prod-grid{display:grid;grid-template-columns:250px 1fr;gap:1.25rem;align-items:start;margin-top:2.5rem;}
+.prod-aside{display:flex;flex-direction:column;gap:.65rem;}
+.pa-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:.9rem;text-align:center;}
+.pac-lbl{font-family:var(--fm);font-size:8px;color:rgba(255,255,255,.28);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.3rem;}
+.pac-val{font-family:var(--fm);font-size:24px;font-weight:500;color:var(--bv);line-height:1;}
+.pac-unit{font-size:10px;color:rgba(255,255,255,.28);margin-top:.15rem;}
+.ring-w{position:relative;width:64px;height:64px;margin:.28rem auto .15rem;}
+.ring-svg{width:64px;height:64px;transform:rotate(-90deg);}
+.ring-track{fill:none;stroke:rgba(255,255,255,.06);stroke-width:6;}
+.ring-fill{fill:none;stroke-width:6;stroke-linecap:round;}
+.ring-ctr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:17px;font-weight:500;}
+.mini-ch{height:40px;position:relative;margin-top:.45rem;}
+.prod-main{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:15px;padding:1.1rem;}
+.pm-header{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.25);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.7rem;display:flex;align-items:center;gap:.4rem;}
+.pm-dot{width:5px;height:5px;border-radius:50%;background:var(--bv);animation:blink 2s infinite;}
+.bed-rows{display:flex;flex-direction:column;gap:.4rem;}
+.bed-row{display:flex;align-items:center;gap:.5rem;}
+.brow-lbl{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.3);min-width:90px;text-align:right;flex-shrink:0;}
+.brow-cells{display:flex;gap:4px;flex-wrap:wrap;}
+.bc{width:22px;height:22px;border-radius:4px;cursor:pointer;transition:transform .12s;flex-shrink:0;}
+.bc:hover{transform:scale(1.18);}
+.bc-d{background:rgba(0,153,221,.22);border:1px solid rgba(0,153,221,.38);}
+.bc-o{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.07);}
+.bc-l{background:rgba(245,166,35,.22);border:1px solid rgba(245,166,35,.38);}
+.bc-b{background:rgba(226,75,74,.22);border:1px solid rgba(226,75,74,.38);}
+.bed-leg{display:flex;gap:.65rem;margin-top:.55rem;flex-wrap:wrap;}
+.bl{display:flex;align-items:center;gap:.28rem;font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.28);}
+.bl-dot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+
+/* ── HEATMAP ── */
+.hm-sec{background:var(--dark2);padding:5.5rem 0;}
+.hm-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:1.75rem;margin-top:2.5rem;}
+.hm-insight{display:flex;align-items:flex-start;gap:.6rem;background:rgba(0,153,221,.07);border:1px solid rgba(0,153,221,.15);border-radius:10px;padding:.65rem .9rem;margin-bottom:1.25rem;}
+.hm-ins-dot{width:6px;height:6px;border-radius:50%;background:var(--bv);flex-shrink:0;margin-top:4px;}
+.hm-ins-text{font-size:12px;color:rgba(255,255,255,.45);line-height:1.6;}
+.hm-ins-text strong{color:var(--bv);}
+.hm-scroll-hint{display:none;font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.25);text-align:center;margin-bottom:.5rem;}
+.hm-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.hm-tbl{border-collapse:collapse;min-width:600px;width:100%;}
+.hm-tbl th{padding:.25rem .3rem;font-family:var(--fm);font-size:8px;color:rgba(255,255,255,.25);letter-spacing:.04em;text-align:center;white-space:nowrap;}
+.hm-tbl td.ala{text-align:right;padding:.2rem .55rem .2rem 0;font-family:var(--fm);font-size:9px;font-weight:500;color:rgba(255,255,255,.4);white-space:nowrap;}
+.hm-td{padding:2.5px;}
+.hm-cell{height:32px;border-radius:5px;cursor:default;position:relative;transition:filter .12s;}
+.hm-cell:hover{filter:brightness(1.18);}
+.hm-val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:9px;font-weight:500;color:rgba(255,255,255,.9);}
+.hm-leg{display:flex;gap:1.25rem;margin-top:.85rem;flex-wrap:wrap;}
+.hml{display:flex;align-items:center;gap:.35rem;font-size:11px;color:rgba(255,255,255,.4);}
+.hml-sq{width:12px;height:12px;border-radius:3px;flex-shrink:0;}
+.hm-summary{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin-top:.85rem;}
+.hms{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.05);border-radius:9px;padding:.6rem;text-align:center;}
+.hms-ala{font-family:var(--fm);font-size:8px;color:rgba(255,255,255,.28);margin-bottom:.2rem;}
+.hms-peak{font-family:var(--fm);font-size:14px;font-weight:500;}
+.hms-time{font-size:9px;color:rgba(255,255,255,.22);margin-top:1px;}
+
+/* ── GRÁFICOS ── */
+.charts-sec{background:var(--bg2);}
+.impact-chart-card{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:1.25rem;margin-top:1rem;}
+.ic-legend{display:flex;gap:1rem;flex-wrap:wrap;}
+
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem;}
+.chart-card{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:1.25rem;}
+.cc-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:.85rem;flex-wrap:wrap;gap:.5rem;}
+.cc-title{font-size:13px;font-weight:600;color:var(--ink);letter-spacing:-.02em;}
+.cc-val{font-family:var(--fm);font-size:12px;}
+.cc-legend{display:flex;gap:1rem;margin-bottom:.65rem;flex-wrap:wrap;}
+.ccl{display:flex;align-items:center;gap:.3rem;font-family:var(--fm);font-size:9px;color:var(--ink3);}
+.ccl-sq{width:10px;height:3px;border-radius:1px;flex-shrink:0;}
+.ch-wrap{height:160px;position:relative;}
+
+/* ── CASO HUAP ── */
+.caso-sec{background:var(--bg);}
+.caso-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.caso-quote-block{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--b);border-radius:0 12px 12px 0;padding:1.1rem 1.25rem;margin-bottom:1.5rem;}
+.cqb-text{font-size:13px;color:var(--ink2);line-height:1.7;}
+.caso-right{background:var(--dark);border-radius:20px;padding:2.25rem;position:relative;overflow:hidden;}
+.caso-right::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 80% 20%,rgba(0,153,221,.1),transparent);pointer-events:none;}
+.cr-inner{position:relative;z-index:1;}
+.cr-label{font-family:var(--fm);font-size:9px;color:rgba(0,153,221,.6);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.85rem;}
+.cr-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-bottom:1.25rem;}
+.crm{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:.85rem;}
+.crm-val{font-family:var(--fm);font-size:21px;font-weight:500;color:#fff;line-height:1;}
+.crm-lbl{font-size:10px;color:rgba(255,255,255,.32);margin-top:.2rem;}
+.before-after{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:.9rem;}
+.ba-row{display:flex;align-items:center;gap:.65rem;}
+.ba-col{flex:1;text-align:center;}
+.ba-lbl{font-family:var(--fm);font-size:8px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.25rem;}
+.ba-val{font-family:var(--fm);font-size:24px;font-weight:500;line-height:1;}
+.ba-ctx{font-size:9px;color:rgba(255,255,255,.28);margin-top:.2rem;line-height:1.4;}
+.ba-arrow{font-size:22px;color:rgba(0,153,221,.5);}
+.timeline-compact{margin-top:2rem;padding:1.25rem;background:var(--b-lt);border-radius:12px;border:1px solid rgba(0,136,204,.2);}
+.tc-label{font-family:var(--fm);font-size:9px;color:var(--b);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.5rem;}
+.tc-item{display:flex;gap:.65rem;font-size:12px;color:var(--ink2);padding:.28rem 0;}
+.tc-num{font-family:var(--fm);color:var(--b);min-width:20px;flex-shrink:0;}
+
+/* ── INDICADORES ── */
+.ind-sec{background:var(--bg2);}
+.ind-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-top:2.5rem;}
+.ind-card{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:1.25rem;position:relative;overflow:hidden;transition:all .2s;}
+.ind-card:hover{box-shadow:0 12px 40px rgba(0,0,0,.08);transform:translateY(-2px);}
+.ind-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;}
+.ic1::before{background:var(--b);}.ic2::before{background:var(--a);}.ic3::before{background:#1D5FBF;}.ic4::before{background:#7C3AED;}
+.ic-area{font-family:var(--fm);font-size:8px;color:var(--ink3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.3rem;}
+.ic-num{font-family:var(--fm);font-size:22px;font-weight:500;line-height:1;margin-bottom:.15rem;}
+.ic-ctx{font-size:10px;color:var(--ink3);margin-bottom:.6rem;}
+.ic-items{display:flex;flex-direction:column;gap:.22rem;}
+.ic-it{font-size:11px;color:var(--ink2);display:flex;align-items:center;gap:.3rem;}
+.ic-it::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--b);flex-shrink:0;}
+
+/* ── PARA QUEM ── */
+.pq-sec{background:var(--bg);}
+.pq-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin-top:2.5rem;}
+.pq-item{background:var(--bg2);border:1px solid var(--bd);border-radius:16px;padding:1.25rem .85rem;text-align:center;cursor:default;transition:all .2s;}
+.pq-item:hover{border-color:var(--b3);background:var(--b2);transform:translateY(-2px);}
+.pq-icon{font-size:24px;margin-bottom:.65rem;color:var(--b);display:flex;align-items:center;justify-content:center;}
+.pq-label{font-size:11px;font-weight:500;color:var(--ink2);line-height:1.4;}
+
+/* ── PREÇOS ── */
+.preco-sec{background:var(--bg2);}
+.preco-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-top:2rem;}
+.price-tbl{width:100%;border-collapse:collapse;margin-top:1rem;}
+.price-tbl th{padding:.5rem .85rem;font-family:var(--fm);font-size:9px;color:var(--ink3);letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--bd);text-align:left;}
+.price-tbl td{padding:.75rem .85rem;border-bottom:1px solid var(--bd);font-size:12px;font-family:var(--fm);color:var(--ink);}
+.price-tbl tr:hover td{background:var(--b2);}
+.price-tbl tr:last-child td{border-bottom:none;}
+.pv{color:var(--b);font-weight:500;}
+.price-incl{background:var(--bg);border-radius:12px;padding:.85rem 1rem;margin-top:.85rem;border:1px solid var(--bd);}
+.pi-lbl{font-family:var(--fm);font-size:9px;color:var(--b);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.3rem;}
+.pi-txt{font-size:11px;color:var(--ink2);line-height:1.6;}
+.law-card{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:1.25rem;margin-bottom:.65rem;}
+.lc-badge{display:inline-block;font-family:var(--fm);font-size:9px;padding:2px 8px;border-radius:5px;margin-bottom:.6rem;letter-spacing:.04em;}
+.lc-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:.35rem;letter-spacing:-.02em;}
+.lc-desc{font-size:12px;color:var(--ink2);line-height:1.6;margin-bottom:.6rem;font-weight:300;}
+.lc-items{display:flex;flex-direction:column;gap:.25rem;}
+.lc-it{font-size:11px;color:var(--ink2);display:flex;align-items:flex-start;gap:.4rem;}
+.lc-it::before{content:'→';color:var(--b);flex-shrink:0;}
+
+/* ── CTA ── */
+.cta-sec{background:var(--dark);padding:6rem 0;position:relative;overflow:hidden;}
+.cta-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(0,153,221,.15),transparent);pointer-events:none;}
+.cta-inner{position:relative;z-index:1;max-width:520px;margin:0 auto;text-align:center;}
+.contact-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:1.75rem;margin-top:2.25rem;text-align:left;}
+.cc-person{display:flex;align-items:center;gap:.85rem;padding-bottom:1.1rem;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:1.1rem;}
+.cc-avatar{width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,#0099DD,#00CCEE);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:17px;font-weight:700;color:#fff;flex-shrink:0;}
+.cc-info{}
+.cc-name{font-size:16px;font-weight:600;color:#fff;letter-spacing:-.02em;}
+.cc-role{font-family:var(--fm);font-size:10px;color:rgba(0,204,238,.7);letter-spacing:.04em;text-transform:uppercase;margin-top:.15rem;}
+.cc-actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.25rem;}
+.cc-btn{display:flex;align-items:center;gap:.65rem;padding:.85rem 1rem;border-radius:12px;text-decoration:none;transition:all .2s;border:1px solid transparent;}
+.cc-wa{background:#25D366;}
+.cc-wa:hover{background:#1FB855;transform:translateY(-1px);}
+.cc-tel{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);}
+.cc-tel:hover{background:rgba(255,255,255,.13);transform:translateY(-1px);}
+.cc-btn-icon{font-size:20px;flex-shrink:0;color:#fff;display:flex;align-items:center;}
+.cc-btn-text{display:flex;flex-direction:column;line-height:1.2;}
+.cc-btn-lbl{font-size:13px;font-weight:600;color:#fff;}
+.cc-wa .cc-btn-lbl{color:#fff;}
+.cc-btn-num{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.7);margin-top:1px;}
+.cc-script{background:rgba(0,153,221,.06);border:1px solid rgba(0,153,221,.15);border-radius:12px;padding:1rem 1.1rem;margin-bottom:1rem;}
+.cc-script-label{font-family:var(--fm);font-size:9px;color:rgba(0,204,238,.7);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.65rem;}
+.cc-script-items{display:flex;flex-direction:column;gap:.45rem;}
+.cc-script-item{display:flex;align-items:center;gap:.65rem;font-size:13px;color:rgba(255,255,255,.6);}
+.cc-si-num{width:20px;height:20px;border-radius:6px;background:rgba(0,153,221,.15);border:1px solid rgba(0,153,221,.25);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:10px;font-weight:500;color:var(--bv);flex-shrink:0;}
+.cc-foot{font-family:var(--fm);font-size:10px;color:rgba(255,255,255,.3);text-align:center;letter-spacing:.02em;}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:3rem 0 1.75rem;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.25rem;padding-bottom:2.25rem;border-bottom:1px solid rgba(255,255,255,.07);}
+.fb-logo{display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;}
+.fb-wm{font-family:var(--fm);font-size:13px;font-weight:700;color:#fff;letter-spacing:.05em;}
+.fb-desc{font-size:12px;color:rgba(255,255,255,.32);line-height:1.7;font-weight:300;max-width:240px;}
+.fc-title{font-family:var(--fm);font-size:8px;color:rgba(255,255,255,.22);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem;}
+.fc-links{list-style:none;display:flex;flex-direction:column;gap:.38rem;}
+.fc-links a{font-size:12px;color:rgba(255,255,255,.38);text-decoration:none;transition:color .15s;}
+.fc-links a:hover{color:rgba(255,255,255,.8);}
+.foot-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;}
+.foot-copy{font-size:11px;color:rgba(255,255,255,.18);font-family:var(--fm);}
+.foot-badges{display:flex;gap:.35rem;flex-wrap:wrap;}
+.fb-badge{font-family:var(--fm);font-size:8px;padding:2px 8px;border-radius:4px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);color:rgba(255,255,255,.22);letter-spacing:.04em;}
+
+/* NOISE */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");mix-blend-mode:multiply;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .pillars{grid-template-columns:1fr 1fr;}
+  .modules{grid-template-columns:repeat(5,1fr);}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .nav-cta{display:none;}
+  .sec{padding:3.5rem 0;}
+  .wrap{padding:0 1.25rem;}
+  .hero{padding:5rem 0 3rem;min-height:auto;}
+  .hero-grid{grid-template-columns:1fr;gap:2rem;}
+  .hero-mock{display:none;}
+  .hero-h1{font-size:clamp(32px,8vw,52px);}
+  .hero-proof{gap:1.5rem;}
+  .prob-numbers{grid-template-columns:1fr;gap:.75rem;padding:1.25rem;}
+  .pn-val{font-size:32px;}
+  .prob-cols{grid-template-columns:1fr;}
+  .pillars{grid-template-columns:1fr 1fr;}
+  .modules{grid-template-columns:repeat(5,1fr);}
+  .prod-grid{grid-template-columns:1fr;}
+  .prod-aside{display:grid;grid-template-columns:repeat(3,1fr);}
+  .hm-scroll-hint{display:block;}
+  .hm-summary{grid-template-columns:repeat(3,1fr);}
+  .charts-grid{grid-template-columns:1fr;}
+  .caso-grid{grid-template-columns:1fr;}
+  .ind-grid{grid-template-columns:1fr 1fr;}
+  .pq-grid{grid-template-columns:repeat(3,1fr);}
+  .preco-grid{grid-template-columns:1fr;}
+  .sensor-grid{grid-template-columns:1fr;gap:2rem;}
+  .faq-layout{grid-template-columns:1fr;gap:1.5rem;}
+  .faq-intro{position:static;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .cc-actions{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .hero-h1{font-size:30px;}
+  .pillars{grid-template-columns:1fr;}
+  .modules{grid-template-columns:repeat(3,1fr);gap:.35rem;}
+  .hm-summary{grid-template-columns:repeat(2,1fr);}
+  .ind-grid{grid-template-columns:1fr;}
+  .pq-grid{grid-template-columns:repeat(2,1fr);}
+  .prod-aside{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  .hero-ctas{flex-direction:column;align-items:flex-start;}
+  .hero-proof{gap:1.25rem;}
+  .hp-val{font-size:18px;}
+}
+.prob-intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+@media(max-width:768px){.prob-intro-grid{grid-template-columns:1fr;gap:1.5rem;}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+/* SENSOR */
+.sensor-sec{background:var(--dark);padding:5.5rem 0;position:relative;overflow:hidden;}
+.sensor-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 25% 40%,rgba(0,153,221,.08),transparent);pointer-events:none;}
+.sensor-grid{display:grid;grid-template-columns:1fr 380px;gap:3.5rem;align-items:center;position:relative;z-index:1;}
+.sensor-steps{display:flex;flex-direction:column;gap:1rem;margin-top:1.75rem;}
+.sensor-step{display:flex;gap:1rem;align-items:flex-start;}
+.ss-num{font-family:var(--fm);font-size:11px;font-weight:500;color:var(--bv);width:34px;height:34px;border-radius:9px;background:rgba(0,153,221,.1);border:1px solid rgba(0,153,221,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ss-title{font-size:14px;font-weight:600;color:#fff;margin-bottom:.25rem;}
+.ss-desc{font-size:12px;color:rgba(255,255,255,.45);line-height:1.6;}
+.sensor-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:1.5rem;}
+.sc-spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem;}
+.sc-spec{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:1rem;text-align:center;}
+.sc-spec-val{font-family:var(--fm);font-size:22px;font-weight:500;color:var(--bv);line-height:1;margin-bottom:.3rem;}
+.sc-spec-lbl{font-size:10px;color:rgba(255,255,255,.4);line-height:1.4;}
+.sc-note{display:flex;gap:.7rem;align-items:flex-start;background:rgba(0,153,221,.06);border:1px solid rgba(0,153,221,.15);border-radius:12px;padding:.9rem 1rem;}
+.sc-note-icon{color:var(--bv);flex-shrink:0;margin-top:1px;}
+.sc-note-text{font-size:11px;color:rgba(255,255,255,.5);line-height:1.6;}
+
+.sc-modules-title{font-family:var(--fm);font-size:9px;color:rgba(0,204,238,.7);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.85rem;}
+.sc-module{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:.9rem 1rem;margin-bottom:.6rem;}
+.sc-mod-tag{font-family:var(--fm);font-size:8px;color:var(--bv);letter-spacing:.05em;text-transform:uppercase;margin-bottom:.3rem;}
+.sc-mod-name{font-size:13px;font-weight:600;color:#fff;margin-bottom:.3rem;}
+.sc-mod-desc{font-size:11px;color:rgba(255,255,255,.45);line-height:1.55;}
+
+/* FAQ */
+.faq-sec{background:var(--bg2);}
+.faq-layout{display:grid;grid-template-columns:340px 1fr;gap:3.5rem;align-items:start;}
+.faq-intro{position:sticky;top:90px;}
+.faq-list{display:flex;flex-direction:column;gap:.6rem;}
+.faq-item{background:var(--bg);border:1px solid var(--bd);border-radius:13px;overflow:hidden;transition:border-color .2s;}
+.faq-item.open{border-color:var(--b3);}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.25rem;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink);transition:color .15s;}
+.faq-q:hover{color:var(--b);}
+.faq-icon{flex-shrink:0;width:20px;height:20px;color:var(--b);transition:transform .25s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a-inner{padding:0 1.25rem 1.1rem;font-size:13px;color:var(--ink2);line-height:1.7;}
+
+/* BACK TO TOP */
+.back-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:var(--b);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 20px rgba(0,136,204,.35);opacity:0;visibility:hidden;transform:translateY(10px);transition:all .25s;z-index:150;}
+.back-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+.back-top:hover{background:var(--b4);transform:translateY(-2px);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-mark">
+        <img src="data:image/png;base64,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" alt="Mais Leitos" style="width:28px;height:28px;object-fit:contain;">
+      </div>
+      <div class="nav-wordmark">
+        <span class="nw-main">LEITOS</span>
+        <span class="nw-sub">GESTÃO REAL-TIME</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#produto">Produto</a></li>
+      <li><a href="#caso">Caso HUAP</a></li>
+      <li><a href="#indicadores">Indicadores</a></li>
+      <li><a href="#precos">Preços</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-spacer"></div>
+    <a href="#contato" class="nav-cta">Solicitar demo</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a class="mm-link" href="#produto" onclick="closeMenu()">Produto</a>
+  <a class="mm-link" href="#caso" onclick="closeMenu()">Caso HUAP</a>
+  <a class="mm-link" href="#indicadores" onclick="closeMenu()">Indicadores</a>
+  <a class="mm-link" href="#precos" onclick="closeMenu()">Preços</a>
+  <a class="mm-link" href="#faq" onclick="closeMenu()">FAQ</a>
+  <a class="mm-cta" href="#contato" onclick="closeMenu()">Solicitar demonstração →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="ticker ticker-wrap" style="position:absolute;top:0;left:0;right:0;border-top:none;border-bottom:1px solid rgba(0,153,221,.15);">
+    <div class="ticker-inner" id="ticker-inner"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge"><div class="badge-dot"></div>SaaS + IoT · Gestão Real-Time</div>
+        <h1 class="hero-h1">Gestão inteligente<br>de leitos em<br><em>tempo real.</em></h1>
+        <p class="hero-desc">Plataforma digital integrada para gestão de leitos, regulação assistencial e fluxo hospitalar. As decisões passam a vir de dados, não de ligações telefônicas.</p>
+        <div class="hero-ctas">
+          <a href="#contato" class="btn-p">Solicitar demonstração →</a>
+          <a href="#caso" class="btn-o">Ver o caso HUAP</a>
+        </div>
+        <div class="hero-proof">
+          <div class="hp-item"><div class="hp-val">+30%</div><div class="hp-lbl">leitos disponíveis</div></div>
+          <div class="hp-item"><div class="hp-val">−6h</div><div class="hp-lbl">tempo de espera</div></div>
+          <div class="hp-item"><div class="hp-val">1 dia</div><div class="hp-lbl">instalação</div></div>
+          <div class="hp-item"><div class="hp-val">98%</div><div class="hp-lbl">precisão sensor</div></div>
+        </div>
+      </div>
+      <div class="hero-mock">
+        <div class="mock-bar">
+          <div class="mb-dot" style="background:#FF5F57"></div>
+          <div class="mb-dot" style="background:#FEBC2E"></div>
+          <div class="mb-dot" style="background:#28C840"></div>
+          <span class="mb-title">HUAP · Painel ao vivo</span>
+        </div>
+        <div class="mock-body">
+          <div class="mock-kpis">
+            <div class="mk"><div class="mk-v" style="color:#0099DD">82%</div><div class="mk-l">Ocupação</div></div>
+            <div class="mk"><div class="mk-v">28</div><div class="mk-l">Livres</div></div>
+            <div class="mk"><div class="mk-v" style="color:#E24B4A">4</div><div class="mk-l">Críticos</div></div>
+          </div>
+          <div class="mock-alerts">
+            <div class="ma" style="background:rgba(0,153,221,.07);border:1px solid rgba(0,153,221,.14)"><div class="ma-dot" style="background:#0099DD"></div><span class="ma-txt">UTI-03 liberado, higienização acionada</span><span class="ma-time">2min</span></div>
+            <div class="ma" style="background:rgba(245,166,35,.07);border:1px solid rgba(245,166,35,.12)"><div class="ma-dot" style="background:#F5A623"></div><span class="ma-txt">CARD-07 em limpeza há 47min, SLA expirado</span><span class="ma-time">47min</span></div>
+            <div class="ma" style="background:rgba(226,75,74,.07);border:1px solid rgba(226,75,74,.12)"><div class="ma-dot" style="background:#E24B4A"></div><span class="ma-txt">UTI-01 em estado crítico, prioridade máxima</span><span class="ma-time">3h</span></div>
+          </div>
+          <div class="mock-ch"><canvas id="cHero" role="img" aria-label="Ocupação hospitalar ao longo do dia">Variação da ocupação hospitalar.</canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="sec" id="problema" style="background:var(--bg2);">
+  <div class="wrap">
+    <div class="prob-intro-grid">
+      <div>
+        <div class="eyebrow">O problema</div>
+        <h2 class="h2">Hospitais perdem receita por falta de <em>visibilidade.</em></h2>
+        <p class="lead">O problema não é falta de leitos. É a ausência de gestão operacional integrada que impede o uso eficiente dos recursos que já existem.</p>
+      </div>
+      <div class="prob-numbers">
+        <div class="pn-item"><div class="pn-val">+6h</div><div class="pn-lbl">tempo médio entre alta e nova internação antes do Mais Leitos</div></div>
+        <div class="pn-item"><div class="pn-val">30%</div><div class="pn-lbl">da capacidade hospitalar desperdiçada por falta de visibilidade</div></div>
+        <div class="pn-item"><div class="pn-val">R$0</div><div class="pn-lbl">em dados em tempo real disponíveis para o gestor no modelo atual</div></div>
+      </div>
+    </div>
+    <div class="prob-cols">
+      <div class="prob-col">
+        <div class="pc-icon" style="background:#FEF3C7;color:#C97B10;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M4 21V5a2 2 0 012-2h12a2 2 0 012 2v16"/><path d="M2 21h20"/><path d="M12 7v6M9 10h6"/><path d="M9 21v-4h6v4"/></svg></div>
+        <div class="pc-title">Impacto assistencial</div>
+        <div class="pc-items">
+          <div class="pc-item">Demora para internação e cirurgias</div>
+          <div class="pc-item">Atraso em exames diagnósticos</div>
+          <div class="pc-item">Dificuldade de acesso da população</div>
+        </div>
+      </div>
+      <div class="prob-col">
+        <div class="pc-icon" style="background:#FEE2E2;color:#C0392B;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div>
+        <div class="pc-title">Impacto operacional</div>
+        <div class="pc-items">
+          <div class="pc-item">Gargalos invisíveis no fluxo assistencial</div>
+          <div class="pc-item">Centro cirúrgico ocioso</div>
+          <div class="pc-item">Decisões baseadas em ligação e planilha</div>
+        </div>
+      </div>
+      <div class="prob-col">
+        <div class="pc-icon" style="background:#DCFCE7;color:#18936B;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5a2 2 0 012-1.5h1a2 2 0 010 4h-1a2 2 0 000 4h1a2 2 0 002-1.5"/></svg></div>
+        <div class="pc-title">Impacto financeiro</div>
+        <div class="pc-items">
+          <div class="pc-item">Aumento evitável de custos operacionais</div>
+          <div class="pc-item">Pressão por expansão física desnecessária</div>
+          <div class="pc-item">Receita perdida por leito ocioso</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="sec como-sec" id="como-funciona">
+  <div class="wrap">
+    <div class="eyebrow center">Como funciona</div>
+    <h2 class="h2 center" style="max-width:540px;margin:0 auto .85rem;">Do sensor no leito<br>à decisão do <em>gestor.</em></h2>
+    <p class="lead center">Visibilidade completa da operação, do leito ao centro cirúrgico, com alertas automáticos e dados em tempo real.</p>
+    <div class="pillars">
+      <div class="pillar"><div class="p-acc" style="background:#3B82F6"></div><div class="p-num">01</div><div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M4.5 9a7.5 7.5 0 0115 0"/><path d="M2 12a10 10 0 0120 0"/><circle cx="12" cy="13" r="2"/><path d="M12 15v5"/></svg></div><div class="p-name">Monitorar</div><div class="p-desc">Sensores IoT rastreiam cada leito 24h. Status atualizado em segundos sem ação humana.</div></div>
+      <div class="pillar"><div class="p-acc" style="background:var(--b)"></div><div class="p-num">02</div><div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div><div class="p-name">Analisar</div><div class="p-desc">Indicadores automáticos. Gargalos identificados antes de virarem crise.</div></div>
+      <div class="pillar"><div class="p-acc" style="background:var(--a)"></div><div class="p-num">03</div><div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M12 3v18"/><path d="M5 7l-2 5h6l-2-5"/><path d="M19 7l-2 5h6l-2-5"/><path d="M5 7h14"/><circle cx="12" cy="4" r="1"/></svg></div><div class="p-name">Regular</div><div class="p-desc">Suporte à regulação assistencial. SLA e fila monitorados por área continuamente.</div></div>
+      <div class="pillar"><div class="p-acc" style="background:#7C3AED"></div><div class="p-num">04</div><div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/><path d="M9 21h6"/><path d="M10 17v4"/><path d="M14 17v4"/></svg></div><div class="p-name">Decidir</div><div class="p-desc">Dashboards executivos consolidam todos os indicadores em uma visão gerencial única.</div></div>
+    </div>
+    <div class="modules">
+      <div class="mod"><div class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M3 7v11"/><path d="M3 13h18v5"/><path d="M21 18v-5a2 2 0 00-2-2H9v2"/><circle cx="6" cy="10" r="1.5"/></svg></div><div class="mod-lbl">Leitos</div></div>
+      <div class="mod"><div class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M20.8 7.6a4.5 4.5 0 00-7.8-3 4.5 4.5 0 00-7.8 3c0 4 5 7.5 7.8 9.4 2.8-1.9 7.8-5.4 7.8-9.4z"/></svg></div><div class="mod-lbl">CTI / UTI</div></div>
+      <div class="mod"><div class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><circle cx="12" cy="6" r="3"/><path d="M12 9v6"/><path d="M8 15h8"/><path d="M10 15v4M14 15v4"/></svg></div><div class="mod-lbl">Centro Cirúrgico</div></div>
+      <div class="mod"><div class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div><div class="mod-lbl">Centro de Imagem</div></div>
+      <div class="mod"><div class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M4 6h10"/><path d="M14 6l-3-3M14 6l-3 3"/><path d="M20 12H10"/><path d="M10 12l3-3M10 12l3 3"/><path d="M4 18h10"/><path d="M14 18l-3-3M14 18l-3 3"/></svg></div><div class="mod-lbl">Fluxo Assistencial</div></div>
+      <div class="mod"><div class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></div><div class="mod-lbl">Indicadores</div></div>
+      <div class="mod"><div class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><div class="mod-lbl">SLA Hospitalar</div></div>
+      <div class="mod"><div class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 9v12"/></svg></div><div class="mod-lbl">Painéis Exec.</div></div>
+      <div class="mod"><div class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></div><div class="mod-lbl">Alertas</div></div>
+      <div class="mod"><div class="mod-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><div class="mod-lbl">Mobile</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTO / MAPA DE LEITOS -->
+<section class="prod-sec" id="produto">
+  <div class="wrap">
+    <div class="eyebrow light center">O produto</div>
+    <h2 class="h2 white center" style="max-width:520px;margin:0 auto .85rem;">Todos os leitos do hospital<br>em <em>uma única tela.</em></h2>
+    <p class="lead center light">Mapa ao vivo de todos os leitos. Clique em qualquer leito para gerenciar status, registrar ocorrência ou acionar a equipe.</p>
+    <div class="prod-grid">
+      <div class="prod-aside">
+        <div class="pa-card">
+          <div class="pac-lbl">Giro de leitos</div>
+          <div class="pac-val">5,6</div>
+          <div class="pac-unit">giro / mês</div>
+          <div class="mini-ch"><canvas id="cGiro" role="img" aria-label="Evolução do giro de leitos">Crescente.</canvas></div>
+        </div>
+        <div class="pa-card">
+          <div class="pac-lbl">Taxa de ocupação</div>
+          <div class="ring-w">
+            <svg class="ring-svg" viewBox="0 0 64 64" aria-hidden="true">
+              <circle class="ring-track" cx="32" cy="32" r="26"/>
+              <circle class="ring-fill" cx="32" cy="32" r="26" stroke="#0099DD" stroke-dasharray="163.4" stroke-dashoffset="29.4"/>
+            </svg>
+            <div class="ring-ctr" style="color:#0099DD">82%</div>
+          </div>
+          <div class="pac-unit">Meta: 85%</div>
+        </div>
+        <div class="pa-card">
+          <div class="pac-lbl">SLA limpeza</div>
+          <div class="pac-val" style="color:#F5A623">38<span style="font-size:13px;opacity:.6">min</span></div>
+          <div class="pac-unit">Meta: 40min ✓</div>
+        </div>
+      </div>
+      <div class="prod-main">
+        <div class="pm-header"><div class="pm-dot"></div>Mapa de leitos · HUAP · ao vivo</div>
+        <div class="bed-rows" id="bed-rows"></div>
+        <div class="bed-leg">
+          <div class="bl"><div class="bl-dot" style="background:rgba(0,153,221,.35);border:1px solid rgba(0,153,221,.5)"></div>Disponível</div>
+          <div class="bl"><div class="bl-dot" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.1)"></div>Ocupado</div>
+          <div class="bl"><div class="bl-dot" style="background:rgba(245,166,35,.3);border:1px solid rgba(245,166,35,.4)"></div>Limpeza</div>
+          <div class="bl"><div class="bl-dot" style="background:rgba(226,75,74,.3);border:1px solid rgba(226,75,74,.4)"></div>Bloqueado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SENSOR IOT -->
+<section class="sec sensor-sec" id="sensor">
+  <div class="wrap">
+    <div class="sensor-grid">
+      <div>
+        <div class="eyebrow light">Tecnologia proprietária</div>
+        <h2 class="h2 white">O sensor que enxerga<br>o leito <em>sozinho.</em></h2>
+        <p class="lead light">O leito informa o próprio status. Sem telefonema, sem planilha, sem registro manual.</p>
+        <div class="sensor-steps">
+          <div class="sensor-step">
+            <div class="ss-num">01</div>
+            <div class="ss-body">
+              <div class="ss-title">O leito reconhece quem está nele</div>
+              <div class="ss-desc">O paciente recebe uma pulseira na admissão. O sensor na cabeceira reconhece e registra a internação sozinho.</div>
+            </div>
+          </div>
+          <div class="sensor-step">
+            <div class="ss-num">02</div>
+            <div class="ss-body">
+              <div class="ss-title">A alta vira um evento automático</div>
+              <div class="ss-desc">Na alta, o paciente deposita a pulseira na Caixa de Alta. Esse gesto libera o leito e aciona a limpeza automaticamente. Nenhum profissional precisa fazer nada.</div>
+            </div>
+          </div>
+          <div class="sensor-step">
+            <div class="ss-num">03</div>
+            <div class="ss-body">
+              <div class="ss-title">A central de internação sabe antes de perguntar</div>
+              <div class="ss-desc">O painel atualiza em segundos. A central de internação vê o leito livre sem precisar ligar para a enfermagem.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sensor-card">
+        <div class="sc-modules-title">Três módulos integrados</div>
+        <div class="sc-module">
+          <div class="sc-mod-tag">01 · Fixado na cabeceira</div>
+          <div class="sc-mod-name">Sensor do leito</div>
+          <div class="sc-mod-desc">Fixado na cabeceira em 1 dia, sem obras. Detecta e registra o status do leito automaticamente.</div>
+        </div>
+        <div class="sc-module">
+          <div class="sc-mod-tag">02 · No paciente</div>
+          <div class="sc-mod-name">Pulseira de identificação</div>
+          <div class="sc-mod-desc">Entregue na admissão, devolvida na alta. Reutilizável, 30 dias de bateria.</div>
+        </div>
+        <div class="sc-module">
+          <div class="sc-mod-tag">03 · Na ala de internação</div>
+          <div class="sc-mod-name">Caixa de Alta</div>
+          <div class="sc-mod-desc">O paciente deposita a pulseira ao sair. O sistema libera o leito e aciona a limpeza na mesma hora.</div>
+        </div>
+        <div class="sc-spec-grid">
+          <div class="sc-spec"><div class="sc-spec-val">98%</div><div class="sc-spec-lbl">precisão de detecção</div></div>
+          <div class="sc-spec"><div class="sc-spec-val">INPI</div><div class="sc-spec-lbl">patente depositada · 2026</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HEATMAP -->
+<section class="hm-sec" id="heatmap">
+  <div class="wrap">
+    <div class="eyebrow light">Mapa de calor operacional</div>
+    <h2 class="h2 white" style="max-width:560px;margin-bottom:.85rem;">Onde está a pressão<br>e <em>quando ela acontece.</em></h2>
+    <p class="lead light">Ocupação por ala e por hora do dia. Identifique gargalos antes que se tornem crises, com atualização em tempo real.</p>
+    <div class="hm-card">
+      <div class="hm-insight">
+        <div class="hm-ins-dot"></div>
+        <div class="hm-ins-text"><strong>Principal insight:</strong> UTI opera em estado crítico das 08h às 20h todos os dias. Ortopedia e Clínica Médica atingem atenção máxima entre 10h–16h. Madrugada é a única janela de alívio operacional.</div>
+      </div>
+      <div class="hm-scroll-hint">← deslize para ver todas as horas →</div>
+      <div class="hm-table-wrap">
+        <table class="hm-tbl" id="hm-tbl" aria-label="Mapa de calor por ala e hora do dia"></table>
+      </div>
+      <div class="hm-leg">
+        <div class="hml"><div class="hml-sq" style="background:#C0392B;opacity:.9"></div>Crítico &gt;90%</div>
+        <div class="hml"><div class="hml-sq" style="background:#D35400;opacity:.85"></div>Atenção 75–90%</div>
+        <div class="hml"><div class="hml-sq" style="background:#1A9E75;opacity:.8"></div>Adequado 50–75%</div>
+        <div class="hml"><div class="hml-sq" style="background:#27AE60;opacity:.6"></div>Baixa &lt;50%</div>
+      </div>
+      <div class="hm-summary" id="hm-summary"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GRÁFICOS -->
+<section class="sec charts-sec" id="graficos">
+  <div class="wrap">
+    <div class="eyebrow">Evolução dos indicadores</div>
+    <h2 class="h2" style="max-width:520px;margin-bottom:.85rem;">Resultados consistentes<br>ao longo do <em>tempo.</em></h2>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="cc-head">
+          <div class="cc-title">Evolução semanal dos indicadores</div>
+          <div class="cc-val" style="color:#0099DD">↓ Melhorando</div>
+        </div>
+        <div class="cc-legend">
+          <div class="ccl"><div class="ccl-sq" style="background:#3B82F6"></div>Permanência (dias)</div>
+          <div class="ccl"><div class="ccl-sq" style="background:#0099DD;opacity:.7"></div>Alta (÷10)</div>
+          <div class="ccl"><div class="ccl-sq" style="background:#F5A623"></div>Limpeza (÷5)</div>
+        </div>
+        <div class="ch-wrap"><canvas id="cSem" role="img" aria-label="Evolução semanal dos indicadores operacionais">Melhora nos indicadores ao longo da semana.</canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="cc-head">
+          <div class="cc-title">Evolução mensal (6 meses)</div>
+          <div class="cc-val" style="color:#0099DD">Tendência consistente</div>
+        </div>
+        <div class="cc-legend">
+          <div class="ccl"><div class="ccl-sq" style="background:#3B82F6"></div>Permanência (dias)</div>
+          <div class="ccl"><div class="ccl-sq" style="background:#0099DD"></div>Alta (÷10)</div>
+          <div class="ccl"><div class="ccl-sq" style="background:#F5A623"></div>Limpeza (÷5)</div>
+        </div>
+        <div class="ch-wrap"><canvas id="cMen" role="img" aria-label="Evolução mensal dos indicadores operacionais">Melhora consistente nos últimos 6 meses.</canvas></div>
+      </div>
+    </div>
+    <div class="impact-chart-card">
+      <div class="cc-head">
+        <div>
+          <div class="cc-title">Impacto operacional antes e depois do Mais Leitos</div>
+          <div style="font-size:11px;color:var(--ink3);margin-top:.2rem;">Comparativo dos principais indicadores no HUAP/UFF em 90 dias</div>
+        </div>
+        <div class="ic-legend">
+          <div class="ccl"><div class="ccl-sq" style="background:#C5CAD8;height:10px;width:10px;border-radius:2px"></div>Antes</div>
+          <div class="ccl"><div class="ccl-sq" style="background:#0099DD;height:10px;width:10px;border-radius:2px"></div>Com Mais Leitos</div>
+        </div>
+      </div>
+      <div class="ch-wrap" style="height:200px;"><canvas id="cImpacto" role="img" aria-label="Comparativo antes e depois dos indicadores operacionais">Comparativo de indicadores antes e depois da implantação.</canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASO HUAP -->
+<section class="sec caso-sec" id="caso">
+  <div class="wrap">
+    <div class="caso-grid">
+      <div>
+        <div class="eyebrow">Caso real · Niterói, RJ</div>
+        <h2 class="h2">Hospital Universitário<br>Antônio Pedro,<br><em>UFF.</em></h2>
+        <div class="caso-quote-block">
+          <div class="cqb-text">Redução de 30% no tempo entre alta e nova internação, documentada em 90 dias de operação no HUAP/UFF, hospital universitário federal público em Niterói.</div>
+        </div>
+        <div class="timeline-compact">
+          <div class="tc-label">Linha do tempo · 90 dias</div>
+          <div class="tc-item"><span class="tc-num">01</span>Mapeamento de 70 leitos em 5 alas</div>
+          <div class="tc-item"><span class="tc-num">02</span>Instalação em 1 dia sem obras ou interrupção</div>
+          <div class="tc-item"><span class="tc-num">03</span>Alertas automáticos configurados por ala</div>
+          <div class="tc-item"><span class="tc-num">04</span>+30% de leitos disponíveis documentados</div>
+          <div class="tc-item"><span class="tc-num">05</span>Patente depositada no INPI · 2026</div>
+        </div>
+      </div>
+      <div class="caso-right">
+        <div class="cr-inner">
+          <div class="cr-label">Resultados documentados · 90 dias</div>
+          <div class="cr-metrics">
+            <div class="crm"><div class="crm-val" style="color:#0099DD">+30%</div><div class="crm-lbl">leitos disponíveis em tempo real</div></div>
+            <div class="crm"><div class="crm-val">1 dia</div><div class="crm-lbl">instalação sem obras</div></div>
+            <div class="crm"><div class="crm-val" style="color:#0099DD">98%</div><div class="crm-lbl">precisão de detecção</div></div>
+            <div class="crm"><div class="crm-val" style="color:#F5A623">R$0</div><div class="crm-lbl">custo de obras ou infraestrutura</div></div>
+          </div>
+          <div class="before-after">
+            <div class="ba-row">
+              <div class="ba-col"><div class="ba-lbl" style="color:rgba(240,96,96,.7)">Antes</div><div class="ba-val" style="color:#F06060">+6h</div><div class="ba-ctx">entre alta e nova internação</div></div>
+              <div class="ba-arrow">→</div>
+              <div class="ba-col"><div class="ba-lbl" style="color:rgba(0,153,221,.7)">Com Mais Leitos</div><div class="ba-val" style="color:#0099DD">&lt;1h</div><div class="ba-ctx">processo automatizado</div></div>
+            </div>
+          </div>
+          <div style="margin-top:.65rem;padding:.85rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:10px;text-align:center;">
+            <div style="font-family:var(--fm);font-size:9px;color:rgba(255,255,255,.28);margin-bottom:.2rem;">INPI</div>
+            <div style="font-size:12px;font-weight:500;color:#fff;">Patente depositada · 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDICADORES -->
+<section class="sec ind-sec" id="indicadores">
+  <div class="wrap">
+    <div class="eyebrow center">Indicadores monitorados</div>
+    <h2 class="h2 center" style="max-width:480px;margin:0 auto .85rem;">O que a plataforma<br>acompanha em <em>tempo real.</em></h2>
+    <div class="ind-grid">
+      <div class="ind-card ic1"><div class="ic-area">Leitos</div><div class="ic-num" style="color:var(--b)">85%</div><div class="ic-ctx">meta taxa de ocupação</div><div class="ic-items"><div class="ic-it">Taxa de ocupação por ala</div><div class="ic-it">Giro de leitos mensal</div><div class="ic-it">Tempo de alta · limpeza · hotelaria</div><div class="ic-it">Leitos bloqueados e manutenção</div></div></div>
+      <div class="ind-card ic2"><div class="ic-area">Centro Cirúrgico</div><div class="ic-num" style="color:var(--a)">Uso</div><div class="ic-ctx">salas + cancelamentos + ocioso</div><div class="ic-items"><div class="ic-it">Taxa de utilização de salas</div><div class="ic-it">Cancelamentos de cirurgias</div><div class="ic-it">Tempo ocioso por sala</div><div class="ic-it">Produtividade cirúrgica</div></div></div>
+      <div class="ind-card ic3"><div class="ic-area">Regulação</div><div class="ic-num" style="color:#1D5FBF">Fila</div><div class="ic-ctx">tempo · SLA · atendimento</div><div class="ic-items"><div class="ic-it">Tempo de fila assistencial</div><div class="ic-it">SLA assistencial por área</div><div class="ic-it">Regulação integrada em tempo real</div><div class="ic-it">Apoio à decisão regulatória</div></div></div>
+      <div class="ind-card ic4"><div class="ic-area">Gestão Executiva</div><div class="ic-num" style="color:#7C3AED">360°</div><div class="ic-ctx">visibilidade total</div><div class="ic-items"><div class="ic-it">Dashboards executivos consolidados</div><div class="ic-it">Relatórios automáticos PDF e e-mail</div><div class="ic-it">Alertas e notificações por área</div><div class="ic-it">Análise operacional comparativa</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section class="sec pq-sec" id="para-quem">
+  <div class="wrap">
+    <div class="eyebrow center">Para quem é</div>
+    <h2 class="h2 center" style="max-width:440px;margin:0 auto .85rem;">Construído para hospitais de <em>alta demanda.</em></h2>
+    <div class="pq-grid">
+      <div class="pq-item"><div class="pq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M4 21V5a2 2 0 012-2h12a2 2 0 012 2v16"/><path d="M2 21h20"/><path d="M12 7v6M9 10h6"/><path d="M9 21v-4h6v4"/></svg></div><div class="pq-label">Hospitais Privados</div></div>
+      <div class="pq-item"><div class="pq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M12 11l-5 6M12 11l5 6"/></svg></div><div class="pq-label">Redes Hospitalares</div></div>
+      <div class="pq-item"><div class="pq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7 15h10"/></svg></div><div class="pq-label">Alta Complexidade</div></div>
+      <div class="pq-item"><div class="pq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></div><div class="pq-label">Operadoras Verticalizadas</div></div>
+      <div class="pq-item"><div class="pq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><circle cx="12" cy="6" r="3"/><path d="M12 9v6"/><path d="M8 15h8"/><path d="M10 15v4M14 15v4"/></svg></div><div class="pq-label">Centros Cirúrgicos</div></div>
+      <div class="pq-item"><div class="pq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 7h.01M14 7h.01M9 11h.01M14 11h.01M9 15h.01M14 15h.01"/><path d="M10 22v-3h4v3"/></svg></div><div class="pq-label">Gestão Municipal OSS</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇOS -->
+<section class="sec preco-sec" id="precos">
+  <div class="wrap">
+    <div class="eyebrow">Preços e contratação</div>
+    <h2 class="h2" style="max-width:420px;margin-bottom:.85rem;">Preço fechado, sem<br>custo de <em>infraestrutura.</em></h2>
+    <div class="preco-grid">
+      <div>
+        <p class="lead" style="margin-bottom:1rem;">SaaS + Hardware IoT em comodato. Hardware incluso. Instalação e suporte inclusos em todos os planos.</p>
+        <table class="price-tbl">
+          <thead><tr><th>Capacidade hospitalar</th><th>Valor anual</th><th>Por mês</th></tr></thead>
+          <tbody>
+            <tr><td>Até 100 leitos</td><td class="pv">R$ 1.090.000</td><td style="color:var(--ink3);font-size:11px">R$ 90.833</td></tr>
+            <tr><td>Até 250 leitos</td><td class="pv">R$ 1.290.000</td><td style="color:var(--ink3);font-size:11px">R$ 107.500</td></tr>
+            <tr><td>Até 500 leitos</td><td class="pv">R$ 1.490.000</td><td style="color:var(--ink3);font-size:11px">R$ 124.167</td></tr>
+            <tr><td>Até 750 leitos</td><td class="pv">R$ 1.690.000</td><td style="color:var(--ink3);font-size:11px">R$ 140.833</td></tr>
+            <tr><td>Até 1000 leitos</td><td class="pv">R$ 1.890.000</td><td style="color:var(--ink3);font-size:11px">R$ 157.500</td></tr>
+          </tbody>
+        </table>
+        <div class="price-incl">
+          <div class="pi-lbl">Incluso em todos os planos</div>
+          <div class="pi-txt">Hardware IoT em comodato · Instalação em 1 dia · Suporte técnico · Atualizações · Dashboard · Relatórios automáticos</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:.85rem;letter-spacing:-.02em;">Contratação pública</div>
+        <div class="law-card">
+          <div class="lc-badge" style="background:var(--b2);color:var(--b);border:1px solid var(--b3);">Lei nº 14.133/2021, Art. 74</div>
+          <div class="lc-title">Inexigibilidade de Licitação</div>
+          <div class="lc-desc">Aplicável quando há solução tecnológica singular, metodologia própria e inviabilidade de competição.</div>
+          <div class="lc-items">
+            <div class="lc-it">Serviço técnico especializado</div>
+            <div class="lc-it">Plataforma com metodologia exclusiva</div>
+            <div class="lc-it">Patente depositada no INPI</div>
+            <div class="lc-it">Inviabilidade de competição</div>
+          </div>
+        </div>
+        <div class="law-card">
+          <div class="lc-badge" style="background:#EDE9FE;color:#7C3AED;border:1px solid #DDD6FE;">LC nº 182/2021, Marco Legal das Startups</div>
+          <div class="lc-title">CPSI, Contrato Público para Solução Inovadora</div>
+          <div class="lc-desc">Via ICT, com limite de R$1,6M/ano. Elegível para os dois primeiros planos sem licitação.</div>
+          <div class="lc-items">
+            <div class="lc-it">Inovação tecnológica</div>
+            <div class="lc-it">Projetos-piloto e escalabilidade</div>
+            <div class="lc-it">Limite até R$1,6 milhão por ano</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec faq-sec" id="faq">
+  <div class="wrap">
+    <div class="faq-layout">
+      <div class="faq-intro">
+        <div class="eyebrow">Perguntas frequentes</div>
+        <h2 class="h2">Antes de<br><em>conversar.</em></h2>
+        <p class="lead">As dúvidas mais comuns de gestores e diretores. Se a sua não está aqui, fale direto com o Henrique.</p>
+        <a href="#contato" class="btn-p" style="margin-top:1rem;">Tirar outra dúvida</a>
+      </div>
+      <div class="faq-list" id="faq-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec" id="contato">
+  <div class="wrap">
+    <div class="cta-inner">
+      <div class="eyebrow center light" style="justify-content:center;">Começar</div>
+      <h2 class="h2 white center">Veja funcionando<br>com os dados do <em>seu hospital.</em></h2>
+      <p class="lead center light">Agende 30 minutos com nossa equipe e veja o sistema funcionando com os dados do seu hospital.</p>
+      <div class="contact-card">
+        <div class="cc-person">
+          <div class="cc-avatar">HM</div>
+          <div class="cc-info">
+            <div class="cc-name">Henrique Mussi</div>
+            <div class="cc-role">Responsável Técnico · Mais Leitos</div>
+          </div>
+        </div>
+        <div class="cc-actions">
+          <a href="https://wa.me/5521987900887?text=Ol%C3%A1%20Henrique%2C%20vi%20o%20site%20da%20Mais%20Leitos%20e%20gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20para%20o%20meu%20hospital." target="_blank" rel="noopener" class="cc-btn cc-wa">
+            <span class="cc-btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M21 11.5a8.4 8.4 0 01-12.5 7.3L3 21l2.3-5.4A8.4 8.4 0 1121 11.5z"/><path d="M8.5 9c0 4 2.5 6.5 6.5 6.5"/><path d="M14 11.5c.8.8 1.5.5 2-.5"/></svg></span>
+            <span class="cc-btn-text"><span class="cc-btn-lbl">WhatsApp</span><span class="cc-btn-num">(21) 98790-0887</span></span>
+          </a>
+          <a href="tel:+5521987900887" class="cc-btn cc-tel">
+            <span class="cc-btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;"><path d="M5 3h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></span>
+            <span class="cc-btn-text"><span class="cc-btn-lbl">Ligar agora</span><span class="cc-btn-num">(21) 98790-0887</span></span>
+          </a>
+        </div>
+        <div class="cc-script">
+          <div class="cc-script-label">Ao entrar em contato, tenha em mãos:</div>
+          <div class="cc-script-items">
+            <div class="cc-script-item"><span class="cc-si-num">1</span>Nome do hospital ou instituição</div>
+            <div class="cc-script-item"><span class="cc-si-num">2</span>Número aproximado de leitos</div>
+            <div class="cc-script-item"><span class="cc-si-num">3</span>Principal desafio operacional hoje</div>
+            <div class="cc-script-item"><span class="cc-si-num">4</span>Se é gestão pública ou privada</div>
+          </div>
+        </div>
+        <div class="cc-foot">Resposta em até 24h · Demonstração de 30 min · Sem compromisso</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="fb-logo">
+          <div class="nav-mark" style="width:32px;height:32px;border-radius:7px;">
+            <img src="data:image/png;base64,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" alt="Mais Leitos" style="width:24px;height:24px;object-fit:contain;">
+          </div>
+          <span class="fb-wm">LEITOS</span>
+        </div>
+        <div class="fb-desc">Plataforma de gestão inteligente de leitos hospitalares com IoT em tempo real. Desenvolvida no Brasil para hospitais brasileiros.</div>
+      </div>
+      <div>
+        <div class="fc-title">Produto</div>
+        <ul class="fc-links">
+          <li><a href="#produto">Mapa de leitos</a></li>
+          <li><a href="#sensor">Sensor IoT</a></li>
+          <li><a href="#heatmap">Mapa de calor</a></li>
+          <li><a href="#indicadores">Indicadores</a></li>
+          <li><a href="#precos">Preços</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fc-title">Empresa</div>
+        <ul class="fc-links">
+          <li><a href="#caso">Caso HUAP</a></li>
+          <li><a href="#para-quem">Para quem é</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fc-title">Contato</div>
+        <ul class="fc-links">
+          <li><a href="https://wa.me/5521987900887" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="tel:+5521987900887">(21) 98790-0887</a></li>
+          <li><a href="#contato">Solicitar demonstração</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-copy">© 2026 Mais Leitos Tecnologia em Saúde Ltda. · Niterói, RJ</div>
+      <div class="foot-badges">
+        <span class="fb-badge">HUAP · UFF</span>
+        <span class="fb-badge">INPI</span>
+        <span class="fb-badge">LGPD</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Voltar ao topo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+// NAV
+window.addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('solid',scrollY>50);});
+
+// HAMBURGER
+function toggleMenu(){
+  var h=document.getElementById('hamburger');
+  var m=document.getElementById('mobile-menu');
+  h.classList.toggle('open');
+  m.classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+// TICKER
+var ticks=['+30% leitos disponíveis no HUAP','−6h tempo de espera por leito','98% precisão na detecção de status','1 dia para instalação sem obras','5,6 giro de leitos por mês','82% taxa de ocupação monitorada','38min tempo médio de limpeza'];
+var ti=document.getElementById('ticker-inner');
+var full=[...ticks,...ticks].map(function(t){return '<div class="ti">· <strong>'+t.split(' ')[0]+'</strong> '+t.split(' ').slice(1).join(' ')+'</div>';}).join('');
+ti.innerHTML=full;
+
+// CHARTS: espera o Chart.js carregar antes de renderizar
+function initCharts(){
+  if(typeof Chart==='undefined'){setTimeout(initCharts,60);return;}
+
+// Hero chart
+new Chart(document.getElementById('cHero'),{type:'line',data:{labels:['0h','2h','4h','7h','9h','11h','13h','15h','17h','20h','23h'],datasets:[{data:[54,43,38,71,89,94,85,90,82,68,57],borderColor:'#0099DD',backgroundColor:'rgba(0,153,221,.1)',fill:true,tension:.4,pointRadius:2,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#0C1018',titleColor:'#EDF0FA',bodyColor:'#6B7894',borderColor:'rgba(255,255,255,.1)',borderWidth:1,padding:8,titleFont:{size:10,family:'Geist Mono'},bodyFont:{size:10,family:'Geist Mono'}}},scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'rgba(255,255,255,.28)',font:{size:9,family:'Geist Mono'}}},y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'rgba(255,255,255,.28)',font:{size:9,family:'Geist Mono'}},border:{display:false}}}}});
+
+// Giro mini
+new Chart(document.getElementById('cGiro'),{type:'line',data:{labels:['','','','','','','',''],datasets:[{data:[3.8,4.1,4.0,4.7,5.1,5.0,5.4,5.6],borderColor:'#0099DD',backgroundColor:'rgba(0,153,221,.1)',fill:true,tension:.4,pointRadius:0,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}}}});
+
+// Semanal
+new Chart(document.getElementById('cSem'),{type:'line',data:{labels:['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],datasets:[
+  {label:'Permanência (d)',data:[5.2,5.1,4.7,4.8,4.4,4.5,4.2],borderColor:'#3B82F6',backgroundColor:'transparent',tension:.4,pointRadius:3,borderWidth:2},
+  {label:'Alta (÷10)',data:[13.1,12.6,12.7,11.9,11.4,11.7,11.2],borderColor:'#0099DD',backgroundColor:'transparent',tension:.4,pointRadius:3,borderWidth:2,borderDash:[5,3]},
+  {label:'Limpeza (÷5)',data:[9.4,8.7,8.9,8.1,7.9,8.0,7.6],borderColor:'#F5A623',backgroundColor:'transparent',tension:.4,pointRadius:3,borderWidth:2},
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#fff',titleColor:'#0B0D12',bodyColor:'#3A4255',borderColor:'rgba(0,0,0,.1)',borderWidth:1,padding:8,titleFont:{size:10,family:'Geist Mono'},bodyFont:{size:10,family:'Geist Mono'}}},scales:{x:{grid:{color:'rgba(0,0,0,.05)'},ticks:{color:'rgba(0,0,0,.28)',font:{size:9,family:'Geist Mono'}}},y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{color:'rgba(0,0,0,.28)',font:{size:9,family:'Geist Mono'}},border:{display:false}}}}});
+
+// Mensal
+new Chart(document.getElementById('cMen'),{type:'line',data:{labels:['Mês-5','Mês-4','Mês-3','Mês-2','Mês-1','Atual'],datasets:[
+  {label:'Permanência',data:[5.8,5.6,5.2,5.3,4.7,4.2],borderColor:'#3B82F6',backgroundColor:'transparent',tension:.4,pointRadius:3,borderWidth:2},
+  {label:'Alta',data:[14.6,13.7,13.2,12.3,12.0,11.2],borderColor:'#0099DD',backgroundColor:'transparent',tension:.4,pointRadius:3,borderWidth:2},
+  {label:'Limpeza',data:[10.5,9.7,9.4,8.5,8.4,7.6],borderColor:'#F5A623',backgroundColor:'transparent',tension:.4,pointRadius:3,borderWidth:2,borderDash:[3,2]},
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#fff',titleColor:'#0B0D12',bodyColor:'#3A4255',borderColor:'rgba(0,0,0,.1)',borderWidth:1,padding:8,titleFont:{size:10,family:'Geist Mono'},bodyFont:{size:10,family:'Geist Mono'}}},scales:{x:{grid:{color:'rgba(0,0,0,.05)'},ticks:{color:'rgba(0,0,0,.28)',font:{size:9,family:'Geist Mono'}}},y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{color:'rgba(0,0,0,.28)',font:{size:9,family:'Geist Mono'}},border:{display:false}}}}});
+
+// Impacto antes/depois
+new Chart(document.getElementById('cImpacto'),{type:'bar',data:{labels:['Espera','Permanência','Limpeza','Giro','Ocupação'],datasets:[
+  {label:'Antes',data:[6.2,5.8,5.1,3.9,7.1],backgroundColor:'#C5CAD8',borderRadius:5,borderSkipped:false},
+  {label:'Com Mais Leitos',data:[0.9,4.2,3.7,5.6,8.3],backgroundColor:'#0099DD',borderRadius:5,borderSkipped:false}
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#fff',titleColor:'#0B0D12',bodyColor:'#3A4255',borderColor:'rgba(0,0,0,.1)',borderWidth:1,padding:8,titleFont:{size:10,family:'Geist Mono'},bodyFont:{size:10,family:'Geist Mono'}}},scales:{x:{grid:{display:false},ticks:{color:'rgba(0,0,0,.4)',font:{size:9,family:'Geist Mono'},autoSkip:false,maxRotation:0}},y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{color:'rgba(0,0,0,.28)',font:{size:9,family:'Geist Mono'}},border:{display:false}}}}});
+}
+initCharts();
+
+var BEDS=[
+  {lbl:'Enfermaria',tot:14,d:4,l:1,b:0},
+  {lbl:'UTI Adulto',tot:10,d:1,l:1,b:1},
+  {lbl:'UTI Pediátrica',tot:6,d:2,l:0,b:0},
+  {lbl:'Isolamento',tot:8,d:4,l:2,b:0},
+  {lbl:'Observação',tot:12,d:3,l:1,b:0},
+];
+var br=document.getElementById('bed-rows');
+BEDS.forEach(function(row){
+  var cells=[];
+  for(var i=0;i<row.d;i++) cells.push('bc-d');
+  for(var i=0;i<row.l;i++) cells.push('bc-l');
+  for(var i=0;i<row.b;i++) cells.push('bc-b');
+  while(cells.length<row.tot) cells.push('bc-o');
+  var h='<div class="bed-row"><span class="brow-lbl">'+row.lbl+'</span><div class="brow-cells">';
+  cells.forEach(function(c){h+='<div class="bc '+c+'"></div>';});
+  h+='</div></div>';
+  br.innerHTML+=h;
+});
+setInterval(function(){
+  var occ=document.querySelectorAll('.bc-o');
+  if(occ.length>0&&Math.random()>.5){
+    var r=occ[Math.floor(Math.random()*occ.length)];
+    r.className='bc bc-l';
+    setTimeout(function(){r.className='bc bc-d';},3200);
+  }
+},7000);
+
+// HEATMAP
+var ALAS=['UTI','Clínica Médica 1','Clínica Médica 2','Ortopedia','Cardiologia'];
+var HORAS=['00h','02h','04h','06h','08h','10h','12h','14h','16h','18h','20h','22h','24h'];
+var HM=[
+  [44,40,36,52,94,97,92,90,95,90,84,72,50],
+  [62,56,50,64,88,91,88,86,90,86,79,68,54],
+  [55,50,46,58,83,87,85,82,86,82,75,64,48],
+  [64,58,52,67,91,94,91,88,90,87,81,70,52],
+  [48,44,40,54,80,84,81,79,83,79,72,61,46],
+];
+function hmCol(v){
+  if(v>=90)return'rgba(192,57,43,.88)';
+  if(v>=75)return'rgba(211,84,0,.82)';
+  if(v>=50)return'rgba(22,150,120,.78)';
+  return'rgba(39,174,96,.6)';
+}
+var htbl=document.getElementById('hm-tbl');
+var hh='<thead><tr><td style="min-width:95px;padding:.25rem .5rem;"></td>';
+HORAS.forEach(function(hr){hh+='<th>'+hr+'</th>';});
+hh+='</tr></thead><tbody>';
+HM.forEach(function(row,ri){
+  hh+='<tr><td class="ala">'+ALAS[ri]+'</td>';
+  row.forEach(function(v,ci){
+    hh+='<td class="hm-td"><div class="hm-cell" style="background:'+hmCol(v)+'" title="'+ALAS[ri]+' · '+HORAS[ci]+': '+v+'%"><span class="hm-val">'+v+'%</span></div></td>';
+  });
+  hh+='</tr>';
+});
+hh+='</tbody>';
+htbl.innerHTML=hh;
+
+// HM summary
+var hms=document.getElementById('hm-summary');
+var peaks=['94%','91%','87%','94%','84%'],pt=['08h–16h','08h–14h','10h–14h','08h–14h','08h–14h'],pc=['#C0392B','#D35400','#1A9E75','#C0392B','#D35400'];
+ALAS.forEach(function(ala,i){hms.innerHTML+='<div class="hms"><div class="hms-ala">'+ala+'</div><div class="hms-peak" style="color:'+pc[i]+'">'+peaks[i]+'</div><div class="hms-time">pico '+pt[i]+'</div></div>';});
+
+
+// Close mobile menu on outside click
+document.addEventListener('click',function(e){
+  var menu=document.getElementById('mobile-menu');
+  var ham=document.getElementById('hamburger');
+  if(menu.classList.contains('open')&&!menu.contains(e.target)&&!ham.contains(e.target)){
+    closeMenu();
+  }
+});
+
+
+// FADE-IN ao rolar
+(function(){
+  var targets=document.querySelectorAll('.sec .eyebrow, .sec .h2, .sec .lead, .pillar, .ind-card, .pq-item, .prob-col, .chart-card, .impact-chart-card, .hm-card, .caso-right, .timeline-compact, .law-card, .price-tbl, .contact-card, .prod-aside, .prod-main, .cr-metrics');
+  targets.forEach(function(el){el.classList.add('reveal');});
+  if(!('IntersectionObserver' in window)){
+    targets.forEach(function(el){el.classList.add('visible');});return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  targets.forEach(function(el,i){
+    el.style.transitionDelay=(Math.min(i%4,3)*0.06)+'s';
+    io.observe(el);
+  });
+})();
+
+
+// FAQ
+var FAQ=[
+  {q:'O hospital precisa ter alguma infraestrutura especial?',a:'Não. O sistema usa a rede WiFi que o hospital já tem. A pulseira e o sensor se comunicam por rádio de curto alcance, sem precisar de cabo ou ponto de internet novo. Se a rede cair, os sensores guardam os eventos e enviam tudo quando a conexão volta.'},
+  {q:'E se cair a internet durante o turno?',a:'O sistema continua funcionando. Os sensores registram as movimentações localmente e sincronizam com a plataforma assim que a rede é restaurada. Nenhum evento se perde e o horário fica preservado.'},
+  {q:'Como a equipe registra a alta sem digitar nada?',a:'O profissional pressiona um botão físico no sensor do leito para registrar a previsão e depois a alta médica. Quando o paciente sai, ele deposita a pulseira na Caixa de Alta instalada na ala. Esse gesto físico libera o leito no sistema e aciona a limpeza automaticamente, sem mais nenhuma ação da equipe.'},
+  {q:'A pulseira precisa ser descartada a cada internação?',a:'Não, ela é reutilizável. Quando depositada na Caixa de Alta, os dados do paciente anterior são desvinculados automaticamente. O hospital higieniza a pulseira conforme seu protocolo e ela fica pronta para o próximo paciente.'},
+  {q:'E se um visitante com a pulseira de outra pessoa ficar no leito?',a:'O sistema usa dois critérios ao mesmo tempo: a pulseira e a presença física no leito. Um visitante sem pulseira não gera registro. Se o paciente sair para um exame, o vínculo com o leito é mantido, sem gerar falsa alta.'},
+  {q:'Quanto tempo leva a instalação?',a:'Um dia. Os sensores são fixados na cabeceira de cada leito sem necessidade de obra, perfuração ou interrupção dos atendimentos. O hospital termina o dia com o sistema funcionando.'},
+  {q:'Os dados dos pacientes ficam seguros?',a:'Sim. O sistema segue a LGPD. Os dados são criptografados, a comunicação é protegida e o acesso ao painel é restrito por perfil de usuário. Quando a internação termina, os dados do paciente são desvinculados da pulseira automaticamente. O hospital mantém controle total sobre quem acessa o sistema.'},
+  {q:'Precisa substituir o sistema de gestão que já usamos?',a:'Não. O Mais Leitos opera por conta própria, sem depender de prontuário eletrônico ou sistema ERP. Quem quiser integrar os dados pode fazer isso via API.'},
+  {q:'O hospital precisa comprar os equipamentos?',a:'Não. Todo o hardware, sensores, pulseiras e Caixa de Alta, está incluso no plano em regime de comodato. O hospital não faz investimento em equipamento e não assume responsabilidade por manutenção.'},
+  {q:'Como um órgão público pode contratar sem licitação?',a:'A solução tem patente depositada no INPI, o que configura tecnologia singular. Isso permite contratação direta pela Lei nº 14.133/2021, Art. 74. Também se enquadra no Marco Legal das Startups para contratos de inovação com limite de R$1,6 milhão por ano.'},
+];
+var faqList=document.getElementById('faq-list');
+if(faqList){
+  faqList.innerHTML=FAQ.map(function(f,i){
+    return '<div class="faq-item" data-i="'+i+'">'+
+      '<div class="faq-q" onclick="toggleFaq('+i+')">'+f.q+
+        '<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'+
+      '</div>'+
+      '<div class="faq-a"><div class="faq-a-inner">'+f.a+'</div></div>'+
+    '</div>';
+  }).join('');
+}
+function toggleFaq(i){
+  var item=document.querySelector('.faq-item[data-i="'+i+'"]');
+  var ans=item.querySelector('.faq-a');
+  var isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(function(it){
+    it.classList.remove('open');
+    it.querySelector('.faq-a').style.maxHeight='0';
+  });
+  if(!isOpen){
+    item.classList.add('open');
+    ans.style.maxHeight=ans.scrollHeight+'px';
+  }
+}
+
+// BACK TO TOP
+var backTop=document.getElementById('backTop');
+window.addEventListener('scroll',function(){
+  backTop.classList.toggle('show',scrollY>600);
+});
+
+</script>
+</body>
+</html>
