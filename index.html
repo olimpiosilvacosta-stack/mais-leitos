@@ -484,6 +484,19 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
   /* impacto: cartões com leitura mais clara */
   .prob-col{padding:1.35rem 1.25rem;}
 }
+/* ===== MAPA DE CALOR — modo transposto (vertical) no celular ===== */
+@media(max-width:560px){
+  .hm-scroll-hint{display:none !important;}
+  .hm-table-wrap{overflow-x:visible !important;}
+  .hm-card{padding:1.15rem !important;}
+  .hm-tbl.hm-mobile{min-width:0 !important;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;}
+  .hm-tbl.hm-mobile .hm-corner{width:42px;}
+  .hm-tbl.hm-mobile th{font-size:9px;font-weight:600;color:rgba(255,255,255,.55);padding:.15rem 0 .35rem;text-align:center;}
+  .hm-tbl.hm-mobile td.ala{width:42px;font-size:9.5px;color:rgba(255,255,255,.4);text-align:right;padding:.1rem .45rem .1rem 0;white-space:nowrap;}
+  .hm-tbl.hm-mobile .hm-td{padding:2px;}
+  .hm-tbl.hm-mobile .hm-cell{height:28px;border-radius:4px;}
+  .hm-tbl.hm-mobile .hm-val{font-size:9.5px;}
+}
 </style>
 </head>
 <body>
@@ -1140,17 +1153,37 @@ function hmCol(v){
   return'rgba(39,174,96,.6)';
 }
 var htbl=document.getElementById('hm-tbl');
-var hh='<thead><tr><td style="min-width:95px;padding:.25rem .5rem;"></td>';
-HORAS.forEach(function(hr){hh+='<th>'+hr+'</th>';});
-hh+='</tr></thead><tbody>';
-HM.forEach(function(row,ri){
-  hh+='<tr><td class="ala">'+ALAS[ri]+'</td>';
-  row.forEach(function(v,ci){
-    hh+='<td class="hm-td"><div class="hm-cell" style="background:'+hmCol(v)+'" title="'+ALAS[ri]+' · '+HORAS[ci]+': '+v+'%"><span class="hm-val">'+v+'%</span></div></td>';
+var ALAS_AB=['UTI','CM1','CM2','Ort','Card'];
+var hh='';
+if(window.innerWidth<=560){
+  // CELULAR: transposto — horas nas linhas, alas nas colunas (rola pra baixo, sem rolagem lateral)
+  htbl.classList.add('hm-mobile');
+  hh='<thead><tr><td class="hm-corner"></td>';
+  ALAS_AB.forEach(function(a){hh+='<th>'+a+'</th>';});
+  hh+='</tr></thead><tbody>';
+  HORAS.forEach(function(hr,ci){
+    hh+='<tr><td class="ala">'+hr+'</td>';
+    ALAS.forEach(function(ala,ri){
+      var v=HM[ri][ci];
+      hh+='<td class="hm-td"><div class="hm-cell" style="background:'+hmCol(v)+'" title="'+ala+' · '+hr+': '+v+'%"><span class="hm-val">'+v+'%</span></div></td>';
+    });
+    hh+='</tr>';
   });
-  hh+='</tr>';
-});
-hh+='</tbody>';
+  hh+='</tbody>';
+}else{
+  // DESKTOP: original — alas nas linhas, horas nas colunas
+  hh='<thead><tr><td style="min-width:95px;padding:.25rem .5rem;"></td>';
+  HORAS.forEach(function(hr){hh+='<th>'+hr+'</th>';});
+  hh+='</tr></thead><tbody>';
+  HM.forEach(function(row,ri){
+    hh+='<tr><td class="ala">'+ALAS[ri]+'</td>';
+    row.forEach(function(v,ci){
+      hh+='<td class="hm-td"><div class="hm-cell" style="background:'+hmCol(v)+'" title="'+ALAS[ri]+' · '+HORAS[ci]+': '+v+'%"><span class="hm-val">'+v+'%</span></div></td>';
+    });
+    hh+='</tr>';
+  });
+  hh+='</tbody>';
+}
 htbl.innerHTML=hh;
 
 // HM summary
